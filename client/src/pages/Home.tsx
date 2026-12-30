@@ -45,7 +45,7 @@ export default function Home() {
   };
   const nav: Array<[Tab, string, typeof Activity]> = [["hoy", "Hoy", Activity], ["calendario", "Plan · 30 días", CalendarDays], ["progreso", "Progreso", Sparkles], ["pulsera", "Pulsera", Footprints]];
   return <main className="app-shell">
-    <audio ref={audio} src="/audio/fitmode-loop.mp3" loop onEnded={() => setPlaying(false)} />
+    <audio ref={audio} src={`${import.meta.env.BASE_URL}audio/fitmode-loop.mp3`} loop onEnded={() => setPlaying(false)} />
     <header className="topbar"><a href="#hoy" className="brand" onClick={() => setTab("hoy")}><span className="brand-mark"><i /><i /></span><span>fit<span>mode</span></span></a><div className="topbar-right"><span className="today-label">{greetingDate(today)}</span><button className={playing ? "music-toggle active" : "music-toggle"} onClick={doPlay} aria-label={playing ? "Pausar música" : "Reproducir música"}>{playing ? <Pause size={16} /> : <Music2 size={16} />}{playing ? "Pausar música" : "Música"}</button></div></header>
     <nav className="main-nav" aria-label="Navegación principal">{nav.map(([id, text, Icon]) => <button key={id} className={tab === id ? "nav-tab selected" : "nav-tab"} onClick={() => setTab(id)}><Icon size={16} />{text}</button>)}</nav>
     {tab === "hoy" && <>
