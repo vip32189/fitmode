@@ -18,6 +18,10 @@ export const workouts: Workout[] = [
   { id: "C", title: "Repite lo que ya conoces", exercises: [squat, push, bridge, slide] },
 ];
 
+export const exerciseCatalog: Exercise[] = Array.from(
+  new Map(workouts.flatMap(workout => workout.exercises.map(exercise => [exercise.id, exercise] as const))).values(),
+);
+
 export const weekdayWorkout: Record<number, Workout["id"]> = { 1: "A", 3: "B", 5: "C" };
 export function workoutFor(date: Date): Workout | null {
   const id = weekdayWorkout[date.getDay()];

@@ -1,13 +1,14 @@
 import { useMemo, useRef, useState } from "react";
 import { Activity, ArrowDownToLine, CalendarDays, Check, ChevronRight, Clock3, Copy, Dumbbell, Footprints, HeartPulse, Music2, Pause, Play, RotateCcw, Sparkles, Volume2, VolumeX } from "lucide-react";
 import ExerciseViewer from "@/components/ExerciseViewer";
+import ExerciseLibrary from "@/components/ExerciseLibrary";
 import WorkoutRunner, { type DosedWorkout } from "@/components/WorkoutRunner";
 import { doseFor, greetingDate, isoDate, monthDays, phaseFor, workoutFor, type PersonId } from "@/lib/plan";
 import { addSession, buildProgressPrompt, exportData, importData, loadData, saveData, todayKey, upsertActivity, type Feel, type FitData } from "@/lib/storage";
 import type { ExerciseId } from "@/lib/plan";
 import { toast } from "sonner";
 
-type Tab = "hoy" | "calendario" | "progreso" | "pulsera";
+type Tab = "hoy" | "calendario" | "ejercicios" | "progreso" | "pulsera";
 const people: Array<{ id: PersonId; name: string; age: number; initials: string; tone: string; note: string }> = [
   { id: "sebastian", name: "Sebastián", age: 14, initials: "S", tone: "sage", note: "Inicio con movimientos sencillos" },
   { id: "jeronimo", name: "Jerónimo", age: 12, initials: "J", tone: "sand", note: "Fuerza complementaria al fútbol" },
@@ -50,11 +51,12 @@ export default function Home() {
       <div className="daily-mini"><div className="daily-mini-title"><span>Movimiento de hoy</span><span>{act?.activeMinutes ?? 0} / 60 min</span></div><div className="mini-track"><i style={{ width: `${Math.min(100, ((act?.activeMinutes ?? 0) / 60) * 100)}%` }} /></div><div className="mini-actions"><button className={act?.activeMinutes && act.activeMinutes >= 60 ? "mini-check checked" : "mini-check"} onClick={() => markActive(person.id)}><Check size={14} />Marcar 60 min</button><button className={act?.breakDone ? "mini-check checked" : "mini-check"} onClick={() => toggleCheck(person.id, "breakDone")}><RotateCcw size={14} />Pausa activa</button></div><button className={act?.soccer ? "soccer-toggle on" : "soccer-toggle"} onClick={() => toggleCheck(person.id, "soccer")}>{act?.soccer ? "✓ Fútbol / deporte marcado hoy" : "+ Marcar fútbol / deporte de hoy"}</button></div>
     </article>;
   };
-  const nav: Array<[Tab, string, typeof Activity]> = [["hoy", "Hoy", Activity], ["calendario", "Plan · 30 días", CalendarDays], ["progreso", "Progreso", Sparkles], ["pulsera", "Pulsera", Footprints]];
+  const nav: Array<[Tab, string, typeof Activity]> = [["hoy", "Hoy", Activity], ["calendario", "Plan · 30 días", CalendarDays], ["ejercicios", "Ejercicios", Dumbbell], ["progreso", "Progreso", Sparkles], ["pulsera", "Pulsera", Footprints]];
   return <main className="app-shell">
     <audio ref={audio} src={`${import.meta.env.BASE_URL}audio/fitmode-loop.mp3`} loop onEnded={() => setPlaying(false)} />
     <header className="topbar"><a href="#hoy" className="brand" onClick={() => setTab("hoy")}><span className="brand-mark"><i /><i /></span><span>fit<span>mode</span></span></a><div className="topbar-right"><span className="today-label">{greetingDate(today)}</span><button className={playing ? "music-toggle active" : "music-toggle"} onClick={doPlay} aria-label={playing ? "Pausar música" : "Reproducir música"}>{playing ? <Pause size={16} /> : <Music2 size={16} />}{playing ? "Pausar música" : "Música"}</button></div></header>
     <nav className="main-nav" aria-label="Navegación principal">{nav.map(([id, text, Icon]) => <button key={id} className={tab === id ? "nav-tab selected" : "nav-tab"} onClick={() => setTab(id)}><Icon size={16} />{text}</button>)}</nav>
+    {tab === "ejercicios" && <ExerciseLibrary onOpenGuide={exercise => { setGuide({ exercise: exercise.id, name: exercise.name, cues: exercise.cues }); setGuideStep(0); }} />}
     {tab === "hoy" && <>
       <section className="page-intro"><div><span className="eyebrow">TU PLAN · DÍA {Math.min(30, Math.max(1, Math.floor((new Date(`${todayStr}T12:00:00`).getTime() - new Date(`${data.startDate}T12:00:00`).getTime()) / 86400000) + 1))} DE 30</span><h1>Hoy cuenta con <em>empezar.</em></h1><p>Rutinas claras para entrenar juntos, cada uno a su ritmo.</p></div><div className="phase-chip"><span className="phase-dot" /> Fase {phase} · {phase === 1 ? "aprender" : phase === 2 ? "construir" : "consolidar"}</div></section>
       <div className="safety-banner"><HeartPulse size={17} /><span><strong>Regla de oro:</strong> si algo duele, hay mareo o malestar, paren y avisen a un adulto.</span></div>

@@ -16,6 +16,7 @@ FitMode es una app web en español, pensada para móvil, para que Sebastián (14
 - Tres días de fuerza semanales separados por al menos un día (propuesta inicial: lunes, miércoles y viernes), con recuperación/actividad cotidiana los demás días.
 - Variantes y dosis distintas para los perfiles; principiantes pueden usar la opción más fácil. Evitar máximos, fallo muscular y pruebas competitivas.
 - Cada ejercicio ofrece instrucciones por pasos, animación de un personaje 3D simple en posiciones discretas y cámara ajustable con ratón o tacto.
+- La pestaña «Ejercicios» reúne cada movimiento único incluido en las rutinas, permite buscar por nombre, zona trabajada o instrucciones, muestra los pasos y abre la animación 3D existente.
 - Modo de sesión sin salir de la página: repeticiones o tiempo, temporizador de descanso y controles de anterior, siguiente, pausa y terminar.
 - Música instrumental opcional en loop con controles de reproducción y volumen.
 
@@ -33,14 +34,15 @@ FitMode es una app web en español, pensada para móvil, para que Sebastián (14
 ## Interfaz
 - Diseño ligero, minimalista, con contenido principal comprensible para dos adolescentes.
 - En escritorio, sesiones de ambos perfiles lado a lado; en móvil, apiladas con separación clara.
-- Mantener la sesión y los temporizadores dentro de la página. Añadir navegación simple: Hoy, Calendario, Progreso y Pulsera.
+- Mantener la sesión y los temporizadores dentro de la página. La navegación incluye Hoy, Plan · 30 días, Ejercicios, Progreso y Pulsera.
 
 ## Criterios de aceptación
 1. La portada calcula y etiqueta correctamente la fecha local y muestra ambas rutinas del día.
 2. El calendario abarca 30 días, agenda tres sesiones semanales separadas y al seleccionar un día muestra la lista dosificada de ejercicios para cada perfil o el aviso de recuperación.
-3. Se puede abrir una guía, cambiar pasos, rotar la cámara y leer una instrucción concreta en cada posición.
-4. La sesión permite contar/revisar repeticiones o tiempo y gestionar descanso, pausa y finalización.
-5. Música silenciada por defecto y controlable por el usuario.
-6. El progreso permanece después de recargar, y la exportación/importación mueve los datos entre dispositivos.
-7. La meta de pasos/calorías no se presenta como requisito médico o estético; dolor o malestar detienen la rutina.
-8. Sin conexión o datos de cuenta, la app sigue siendo funcional como app local.
+3. La biblioteca lista todos los ejercicios únicos de las rutinas, filtra por texto y muestra instrucciones; cada ejercicio abre su animación 3D por pasos.
+4. Se puede abrir una guía, cambiar pasos, rotar la cámara y leer una instrucción concreta en cada posición.
+5. La sesión permite contar/revisar repeticiones o tiempo y gestionar descanso, pausa y finalización.
+6. Música silenciada por defecto y controlable por el usuario.
+7. El progreso permanece después de recargar, y la exportación/importación mueve los datos entre dispositivos.
+8. La meta de pasos/calorías no se presenta como requisito médico o estético; dolor o malestar detienen la rutina.
+9. Sin conexión o datos de cuenta, la app sigue siendo funcional como app local.
