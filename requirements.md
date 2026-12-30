@@ -15,7 +15,8 @@ FitMode es una app web en español, pensada para móvil, para que Sebastián (14
 - Calendario dinámico de 30 días con día actual, sesiones y recuperación. Cada día se puede seleccionar para consultar la rutina prevista de cada perfil; desde cada ejercicio se abre su guía paso a paso.
 - Tres días de fuerza semanales separados por al menos un día (propuesta inicial: lunes, miércoles y viernes), con recuperación/actividad cotidiana los demás días.
 - Variantes y dosis distintas para los perfiles; principiantes pueden usar la opción más fácil. Evitar máximos, fallo muscular y pruebas competitivas.
-- Cada ejercicio ofrece instrucciones por pasos, animación de un personaje 3D simple en posiciones discretas y cámara ajustable con ratón o tacto.
+- Cada ejercicio ofrece instrucciones por pasos y un personaje 3D procedimental de cuerpo completo, con torso y extremidades volumétricas, posturas comprensibles y cámara ajustable con ratón o tacto.
+- La guía anima suavemente la transición al cambiar de paso sin reiniciar la cámara; marca en rojo la zona muscular principal del ejercicio e incluye representaciones de pared o silla cuando orientan el movimiento.
 - La pestaña «Ejercicios» reúne cada movimiento único incluido en las rutinas, permite buscar por nombre, zona trabajada o instrucciones, muestra los pasos y abre la animación 3D existente.
 - Modo de sesión sin salir de la página: repeticiones o tiempo, temporizador de descanso y controles de anterior, siguiente, pausa y terminar.
 - Música instrumental opcional en loop con controles de reproducción y volumen.
@@ -40,7 +41,7 @@ FitMode es una app web en español, pensada para móvil, para que Sebastián (14
 1. La portada calcula y etiqueta correctamente la fecha local y muestra ambas rutinas del día.
 2. El calendario abarca 30 días, agenda tres sesiones semanales separadas y al seleccionar un día muestra la lista dosificada de ejercicios para cada perfil o el aviso de recuperación.
 3. La biblioteca lista todos los ejercicios únicos de las rutinas, filtra por texto y muestra instrucciones; cada ejercicio abre su animación 3D por pasos.
-4. Se puede abrir una guía, cambiar pasos, rotar la cámara y leer una instrucción concreta en cada posición.
+4. Se puede abrir una guía con cuerpo completo, cambiar pasos con una transición visible, rotar la cámara y leer una instrucción concreta en cada posición; la zona trabajada aparece en rojo y hay referencias visuales de pared/silla cuando corresponda.
 5. La sesión permite contar/revisar repeticiones o tiempo y gestionar descanso, pausa y finalización.
 6. Música silenciada por defecto y controlable por el usuario.
 7. El progreso permanece después de recargar, y la exportación/importación mueve los datos entre dispositivos.

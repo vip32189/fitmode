@@ -17,7 +17,7 @@ Aplicación web React/Vite de una sola página. Se ejecuta en el navegador, en e
 
 **Interacción:** una acción principal por tarjeta. La guía se recorre paso por paso con anterior/siguiente, y el temporizador continúa desde la misma pantalla. La música requiere acción explícita de reproducción.
 
-**Animación:** personaje esquemático de Three.js, cuerpo mediante cápsulas y articulaciones, posiciones discretas y cámara orbital con arrastre/pinch. Transiciones breves, sin movimiento automático rápido. Respetar `prefers-reduced-motion`.
+**Animación:** personaje procedimental de Three.js con torso, pelvis, cuello, cabeza, manos, pies y extremidades con volumen; poses interpoladas suavemente entre pasos sin reconstruir el renderer ni reiniciar la cámara. La región muscular enfocada se resalta en rojo con una leyenda textual. Se dibujan una pared o silla de referencia cuando el ejercicio las usa. Respetar `prefers-reduced-motion`.
 
 **Tipografía:** sistema sans-serif local del sistema, con jerarquía por tamaño y peso. Evitar depender de Google Fonts o red externa.
 
@@ -31,7 +31,7 @@ Aplicación web React/Vite de una sola página. Se ejecuta en el navegador, en e
 - `client/src/pages/Home.tsx`: portada Hoy y módulos de sesión.
 - El calendario de 30 días se mantiene en `Home.tsx`: cada fecha seleccionable muestra las dosis por perfil y enlaza los ejercicios con su guía existente.
 - La pestaña «Ejercicios» usa `client/src/components/ExerciseLibrary.tsx`: recopila los movimientos únicos del catálogo canónico de rutinas, busca en nombre, zona e instrucciones, presenta los pasos y solicita la guía compartida al seleccionar un movimiento.
-- `client/src/components/ExerciseViewer.tsx`: modelo Three.js, controles de cámara, pasos e instrucciones.
+- `client/src/components/ExerciseViewer.tsx`: modelo corporal Three.js, interpolación de poses, resaltado muscular rojo, referencias espaciales, controles de cámara, pasos e instrucciones.
 - `client/src/components/WorkoutRunner.tsx`: secuencia, repeticiones/tiempos y descansos.
 - `client/src/lib/plan.ts`: calendario de 30 días, progresión por semana, catálogo único derivado de las rutinas y prescripciones.
 - `client/src/lib/storage.ts`: validación, persistencia, exportación/importación y generación local del resumen/prompt.
