@@ -29,6 +29,7 @@ Aplicación web React/Vite de una sola página. Se ejecuta en el navegador, en e
 
 ## Estructura funcional
 - `client/src/pages/Home.tsx`: portada Hoy y módulos de sesión.
+- El calendario de 30 días se mantiene en `Home.tsx`: cada fecha seleccionable muestra las dosis por perfil y enlaza los ejercicios con su guía existente.
 - `client/src/components/ExerciseViewer.tsx`: modelo Three.js, controles de cámara, pasos e instrucciones.
 - `client/src/components/WorkoutRunner.tsx`: secuencia, repeticiones/tiempos y descansos.
 - `client/src/lib/plan.ts`: calendario de 30 días, progresión por semana y catálogo de ejercicios.

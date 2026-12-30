@@ -12,7 +12,7 @@ FitMode es una app web en español, pensada para móvil, para que Sebastián (14
 - Si Jerónimo retoma fútbol, una práctica cuenta como actividad del día; no sumar una sesión de fuerza intensa ese mismo día por defecto.
 
 ## Entrenamiento
-- Calendario dinámico de 30 días con día actual, sesiones y recuperación.
+- Calendario dinámico de 30 días con día actual, sesiones y recuperación. Cada día se puede seleccionar para consultar la rutina prevista de cada perfil; desde cada ejercicio se abre su guía paso a paso.
 - Tres días de fuerza semanales separados por al menos un día (propuesta inicial: lunes, miércoles y viernes), con recuperación/actividad cotidiana los demás días.
 - Variantes y dosis distintas para los perfiles; principiantes pueden usar la opción más fácil. Evitar máximos, fallo muscular y pruebas competitivas.
 - Cada ejercicio ofrece instrucciones por pasos, animación de un personaje 3D simple en posiciones discretas y cámara ajustable con ratón o tacto.
@@ -37,7 +37,7 @@ FitMode es una app web en español, pensada para móvil, para que Sebastián (14
 
 ## Criterios de aceptación
 1. La portada calcula y etiqueta correctamente la fecha local y muestra ambas rutinas del día.
-2. El calendario abarca 30 días y agenda tres sesiones semanales separadas.
+2. El calendario abarca 30 días, agenda tres sesiones semanales separadas y al seleccionar un día muestra la lista dosificada de ejercicios para cada perfil o el aviso de recuperación.
 3. Se puede abrir una guía, cambiar pasos, rotar la cámara y leer una instrucción concreta en cada posición.
 4. La sesión permite contar/revisar repeticiones o tiempo y gestionar descanso, pausa y finalización.
 5. Música silenciada por defecto y controlable por el usuario.
