@@ -12,6 +12,10 @@ const musclePartsByExercise: Record<ExerciseId, readonly MusclePart[]> = {
   "dead-bug": ["core"],
   "calf-raise": ["calf"],
   "wall-slide": ["shoulder"],
+  "hip-hinge": ["glute", "thigh"],
+  "knee-pushup": ["chest", "arm", "shoulder"],
+  "heel-slide": ["core"],
+  "prone-w": ["shoulder"],
 };
 
 export const musclesForExercise = (id: ExerciseId): readonly MusclePart[] => musclePartsByExercise[id];

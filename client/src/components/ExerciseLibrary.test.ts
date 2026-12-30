@@ -4,7 +4,7 @@ import { exerciseCatalog } from "@/lib/plan";
 
 describe("exercise library", () => {
   it("includes every unique movement from the workout plans", () => {
-    expect(exerciseCatalog).toHaveLength(7);
+    expect(exerciseCatalog).toHaveLength(11);
     expect(new Set(exerciseCatalog.map(exercise => exercise.id)).size).toBe(exerciseCatalog.length);
   });
 

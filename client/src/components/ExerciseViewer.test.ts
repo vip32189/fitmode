@@ -19,5 +19,9 @@ describe("exercise viewer motion and muscle highlighting", () => {
     expect(musclesForExercise("dead-bug")).toContain("core");
     expect(musclesForExercise("calf-raise")).toContain("calf");
     expect(musclesForExercise("wall-slide")).toContain("shoulder");
+    expect(musclesForExercise("hip-hinge")).toContain("glute");
+    expect(musclesForExercise("knee-pushup")).toContain("chest");
+    expect(musclesForExercise("heel-slide")).toContain("core");
+    expect(musclesForExercise("prone-w")).toContain("shoulder");
   });
 });

@@ -5,18 +5,18 @@ FitMode es una app web en español, pensada para móvil, para que Sebastián (14
 
 ## Usuarios y seguridad
 - Mostrar a Sebastián y Jerónimo en perfiles separados y, en la vista principal, uno al lado del otro cuando haya espacio.
-- No pedir fecha de nacimiento, talla ni peso. No calcular IMC, calorías ingeridas/gastadas ni metas corporales.
+- No pedir fecha de nacimiento, talla ni peso. No calcular IMC, calorías ingeridas/gastadas ni metas corporales. No prometer marcación o hipertrofia garantizada ni indicar dietas/suplementos.
 - Usar ejercicios de peso corporal y alternativas sencillas sin material especial. Una silla solo se usa si es estable y un adulto la revisa.
-- Recomendar tres sesiones de fuerza semanales no consecutivas. El plan baja la dificultad al principio y solo progresa si el usuario marca que la sesión fue cómoda y sin dolor.
+- Proponer tres sesiones de fuerza semanales no consecutivas, con dosis inicial conservadora y progresión pequeña solo tras una sesión reciente fácil/adecuada. No exigir cumplir sesiones perdidas; ajustar por fútbol y recuperación.
 - Incluir calentamiento, descansos, vuelta a la calma, señal visible de parar ante dolor, mareo o malestar y aviso a un adulto.
 - Si Jerónimo retoma fútbol, una práctica cuenta como actividad del día; no sumar una sesión de fuerza intensa ese mismo día por defecto.
 
 ## Entrenamiento
 - Calendario dinámico de 30 días con día actual, sesiones y recuperación. Cada día se puede seleccionar para consultar la rutina prevista de cada perfil; desde cada ejercicio se abre su guía paso a paso.
 - Tres días de fuerza semanales separados por al menos un día (propuesta inicial: lunes, miércoles y viernes), con recuperación/actividad cotidiana los demás días.
-- Variantes y dosis distintas para los perfiles; principiantes pueden usar la opción más fácil. Evitar máximos, fallo muscular y pruebas competitivas.
+- Variantes para principiantes, aproximadamente 6–10 repeticiones controladas al inicio y 1 serie; hasta 2 series con descanso suficiente solo tras buena respuesta reciente. Evitar máximos, fallo muscular y pruebas competitivas.
 - Cada ejercicio ofrece instrucciones por pasos y un personaje 3D procedimental de cuerpo completo, con torso y extremidades volumétricas, posturas comprensibles y cámara ajustable con ratón o tacto.
-- La guía anima suavemente la transición al cambiar de paso sin reiniciar la cámara; marca en rojo la zona muscular principal del ejercicio e incluye representaciones de pared o silla cuando orientan el movimiento.
+- La guía anima suavemente transiciones interpoladas, permite bucle consecutivo con limpieza de temporizadores y respeta prefers-reduced-motion sin reiniciar la cámara; marca zonas trabajadas e incluye referencias de pared/silla cuando orientan.
 - La pestaña «Ejercicios» reúne cada movimiento único incluido en las rutinas, permite buscar por nombre, zona trabajada o instrucciones, muestra los pasos y abre la animación 3D existente.
 - Modo de sesión sin salir de la página: repeticiones o tiempo, temporizador de descanso y controles de anterior, siguiente, pausa y terminar.
 - Música instrumental opcional en loop con controles de reproducción y volumen.

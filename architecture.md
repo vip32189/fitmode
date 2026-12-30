@@ -44,3 +44,8 @@ React 19, TypeScript, Vite y Three.js. Estado local tipado, con versión de esqu
 
 ## Operación y límites
 La vista previa usa el servidor estático ya configurado. No se activa publicación automática. Conexión a GitHub queda sujeta al flujo de transferencia gestionada y la confirmación de propiedad del repositorio; no se reescribe su historial.
+
+
+## Entrenamiento juvenil y animaciones (diciembre 2026)
+
+El catálogo y las tres rutinas se definen en `client/src/lib/plan.ts`. La progresión no se deduce solo del número de semana: requiere una sensación fácil/adecuada registrada en los últimos diez días; la molestia/dificultad no incrementan volumen y no hay recuperación de sesiones omitidas. El movimiento `prone-w` es únicamente control ligero sin anclajes; no se presenta como sustituto de una tracción progresiva. `ExerciseViewer` gestiona el modo de bucle con temporizador cancelable y las poses se interpolan; con `prefers-reduced-motion` el render final es inmediato.

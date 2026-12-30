@@ -1,5 +1,5 @@
 export type PersonId = "sebastian" | "jeronimo";
-export type ExerciseId = "squat" | "wall-pushup" | "bridge" | "bird-dog" | "dead-bug" | "calf-raise" | "wall-slide";
+export type ExerciseId = "squat" | "wall-pushup" | "bridge" | "bird-dog" | "dead-bug" | "calf-raise" | "wall-slide" | "hip-hinge" | "knee-pushup" | "heel-slide" | "prone-w";
 export type Exercise = { id: ExerciseId; name: string; focus: string; reps: number; unit: "reps" | "seg"; rest: number; sets?: number; cues: string[] };
 export type Workout = { id: "A" | "B" | "C"; title: string; exercises: Exercise[] };
 
@@ -11,11 +11,15 @@ const bird = makeExercise("bird-dog", "Bird-dog (brazo y pierna opuestos)", "Equ
 const dead = makeExercise("dead-bug", "Dead bug (talón alternado)", "Control del tronco", 6, "reps", ["Acuéstate boca arriba y dobla las rodillas; deja la espalda en una posición cómoda.", "Baja lentamente un talón hacia el suelo mientras mantienes quieto el tronco.", "Vuelve y alterna. Hazlo más pequeño si la espalda se arquea."]);
 const calf = makeExercise("calf-raise", "Elevación de talones", "Pantorrillas y equilibrio", 10, "reps", ["Ponte de pie junto a una pared para tocarla si necesitas equilibrio.", "Sube despacio sobre la parte delantera de los pies.", "Baja los talones con control hasta el suelo."]);
 const slide = makeExercise("wall-slide", "Deslizamiento de brazos en pared", "Hombros y postura", 8, "reps", ["Apoya la espalda cerca de la pared y coloca los brazos doblados en forma de W.", "Desliza los brazos hacia arriba solo hasta donde sea cómodo, sin encoger los hombros.", "Regresa despacio a la forma de W."]);
+const hinge = makeExercise("hip-hinge", "Bisagra de cadera", "Glúteos y parte posterior de las piernas", 8, "reps", ["Ponte de pie con rodillas suaves y manos en las caderas.", "Lleva la cadera hacia atrás mientras inclinas un poco el tronco, con espalda larga.", "Empuja el suelo y vuelve a estar de pie; no arquees la zona lumbar."]);
+const kneePush = makeExercise("knee-pushup", "Flexión con apoyo de rodillas", "Pecho y brazos", 6, "reps", ["Apoya manos un poco más anchas que los hombros y rodillas sobre una superficie cómoda.", "Mantén cabeza, tronco y caderas alineados desde las rodillas.", "Dobla los codos para acercar el pecho al suelo y empuja para volver sin hundir la espalda."]);
+const proneW = makeExercise("prone-w", "Elevación suave en W boca abajo", "Espalda alta y hombros", 6, "reps", ["Acuéstate boca abajo sobre una superficie cómoda; frente mirando al suelo.", "Dobla los codos en forma de W y junta suavemente los omóplatos, sin levantar el pecho ni arquear la espalda.", "Suelta y vuelve a apoyar los brazos. Es un ejercicio ligero de control, no sustituye una tracción progresiva."]);
+const heelSlide = makeExercise("heel-slide", "Deslizamiento de talón", "Tronco y control de cadera", 6, "reps", ["Acuéstate boca arriba con rodillas dobladas y pies apoyados.", "Desliza un talón lentamente hacia delante sin girar la pelvis ni arquear la espalda.", "Vuelve con control y alterna; acorta el recorrido si pierdes la postura."]);
 
 export const workouts: Workout[] = [
-  { id: "A", title: "Base tranquila", exercises: [squat, push, bridge, bird] },
-  { id: "B", title: "Control y equilibrio", exercises: [dead, push, calf, bird] },
-  { id: "C", title: "Repite lo que ya conoces", exercises: [squat, push, bridge, slide] },
+  { id: "A", title: "Base de cuerpo completo", exercises: [squat, push, bridge, proneW, bird] },
+  { id: "B", title: "Control y cuerpo completo", exercises: [squat, push, hinge, proneW, dead, calf, slide] },
+  { id: "C", title: "Fuerza de cuerpo completo", exercises: [squat, kneePush, bridge, hinge, proneW, heelSlide] },
 ];
 
 export const exerciseCatalog: Exercise[] = Array.from(
@@ -39,11 +43,14 @@ export function phaseFor(start: string, current: Date): number {
   const offset = dayOffset(start, current);
   return offset < 14 ? 1 : offset < 30 ? 2 : 3;
 }
-export function doseFor(person: PersonId, phase: number, exercise: Exercise): Exercise {
-  const bonus = phase >= 2 && exercise.id !== "wall-slide" ? 2 : 0;
-  const setCount = phase >= 2 ? 2 : 1;
-  const personNote = person === "jeronimo" ? "Si ya volvió el fútbol hoy, cuenta esa práctica como actividad y omite fuerza." : "Elige la variante más fácil si estás aprendiendo el movimiento.";
-  return { ...exercise, reps: exercise.reps + bonus, cues: [...exercise.cues, personNote], rest: 60, sets: setCount };
+export function doseFor(person: PersonId, phase: number, exercise: Exercise, latestFeel?: string, sessionDate?: string, today = new Date()): Exercise {
+  // La fase solo impide acelerar el plan: progresar requiere una sesión reciente y cómoda/adecuada.
+  const ageDays = sessionDate ? Math.floor((Date.parse(`${isoDate(today)}T12:00:00`) - Date.parse(`${sessionDate}T12:00:00`)) / 86400000) : Infinity;
+  const canProgress = phase >= 2 && (latestFeel === "fácil" || latestFeel === "adecuado") && ageDays >= 0 && ageDays <= 10;
+  const reps = exercise.reps + (canProgress && exercise.unit === "reps" && exercise.reps < 10 ? 1 : 0);
+  const sets = canProgress ? 2 : 1;
+  const personNote = person === "jeronimo" ? "Si hoy hay fútbol, cuenta como actividad: omite fuerza y recupera. No acumules sesiones perdidas." : "Aprende la técnica sin prisa; no hace falta llegar al fallo.";
+  return { ...exercise, reps, cues: [...exercise.cues, personNote], rest: 60, sets };
 }
 export function monthDays(start: string, count = 30): Date[] {
   const base = new Date(`${start}T12:00:00`);
