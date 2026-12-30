@@ -1,0 +1,44 @@
+# Arquitectura y dirección visual de FitMode
+
+## Producto
+Aplicación web React/Vite de una sola página. Se ejecuta en el navegador, en español y prioriza móvil. No necesita cuenta, backend, base de datos ni almacenamiento en nube: plan, configuración y registros se guardan en `localStorage`. La exportación/importación JSON cubre la migración manual entre dispositivos.
+
+## Diseño
+
+**Movimiento visual:** editorial minimalista de bienestar, con superficies cálidas y acentos deportivos.
+
+**Principios:** instrucciones concretas antes que jerga; sesiones cortas y separadas; progreso visible sin comparación entre hermanos; controles grandes y accesibles.
+
+**Color:** fondo marfil claro, texto carbón, verde pino para acciones principales y acento cítrico suave para actividad. Contraste suficiente para leer a simple vista. El color no codifica dificultad por sí solo.
+
+**Diseño de página:** cabecera delgada con fecha, navegación por pestañas y contenido en bloques asimétricos. Las dos fichas de entrenamiento ocupan columnas paralelas en escritorio; en móvil se apilan. El estado de hoy aparece antes que calendario y detalles.
+
+**Elementos distintivos:** marcas de series tipo puntos, tarjetas con número de paso prominente y una insignia discreta “FitMode juntos”.
+
+**Interacción:** una acción principal por tarjeta. La guía se recorre paso por paso con anterior/siguiente, y el temporizador continúa desde la misma pantalla. La música requiere acción explícita de reproducción.
+
+**Animación:** personaje esquemático de Three.js, cuerpo mediante cápsulas y articulaciones, posiciones discretas y cámara orbital con arrastre/pinch. Transiciones breves, sin movimiento automático rápido. Respetar `prefers-reduced-motion`.
+
+**Tipografía:** sistema sans-serif local del sistema, con jerarquía por tamaño y peso. Evitar depender de Google Fonts o red externa.
+
+**Esencia de marca:** entrenador casero para dos hermanos que explica antes de exigir; claro, amable y constante.
+
+**Voz:** frases sencillas, directas y animadoras, sin hablar de cuerpos perfectos. Ejemplos: “Hoy cuenta con empezar.” y “Si duele, paras y avisas a un adulto.”
+
+**Marca:** logotipo tipográfico FitMode con símbolo geométrico de dos barras paralelas que se unen. Color de marca verde pino.
+
+## Estructura funcional
+- `client/src/pages/Home.tsx`: portada Hoy y módulos de sesión.
+- `client/src/components/ExerciseViewer.tsx`: modelo Three.js, controles de cámara, pasos e instrucciones.
+- `client/src/components/WorkoutRunner.tsx`: secuencia, repeticiones/tiempos y descansos.
+- `client/src/lib/plan.ts`: calendario de 30 días, progresión por semana y catálogo de ejercicios.
+- `client/src/lib/storage.ts`: validación, persistencia, exportación/importación y generación local del resumen/prompt.
+- `client/src/index.css`: sistema visual responsive.
+- `public/manus-routes.json`: manifiesto requerido para la ruta raíz.
+- `public/audio/fitmode-loop.mp3`: pista generada para reproducción opcional en loop.
+
+## Tecnología y datos
+React 19, TypeScript, Vite y Three.js. Estado local tipado, con versión de esquema para las importaciones. `localStorage` solo contiene preferencias y registros que el usuario introduzca. Los errores de almacenamiento/importación se muestran sin borrar datos previos. No se hacen peticiones a modelos de IA desde la aplicación; el “prompt de progreso” se genera localmente para pegarlo manualmente en el chat.
+
+## Operación y límites
+La vista previa usa el servidor estático ya configurado. No se activa publicación automática. Conexión a GitHub queda sujeta al flujo de transferencia gestionada y la confirmación de propiedad del repositorio; no se reescribe su historial.

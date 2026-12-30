@@ -1,0 +1,69 @@
+import { useEffect, useRef, useState } from "react";
+import * as THREE from "three";
+import type { ExerciseId } from "@/lib/plan";
+
+const views: Record<ExerciseId, Array<{ title: string; instruction: string; pose: number }>> = {
+  squat: [{ title: "1 · Colócate", instruction: "Pies separados al ancho de las caderas. Mira al frente y deja la silla firme detrás de ti.", pose: 0 }, { title: "2 · Baja con control", instruction: "Lleva la cadera hacia atrás y flexiona las rodillas sin dejar que se junten.", pose: 1 }, { title: "3 · Vuelve arriba", instruction: "Toca el asiento suavemente y ponte de pie empujando el suelo.", pose: 2 }],
+  "wall-pushup": [{ title: "1 · Manos a la pared", instruction: "Manos a la altura del pecho, algo más abiertas que los hombros. Pies firmes y cuerpo largo.", pose: 0 }, { title: "2 · Acércate", instruction: "Dobla los codos y lleva el pecho hacia la pared. Mantén hombros lejos de las orejas.", pose: 1 }, { title: "3 · Empuja", instruction: "Empuja la pared hasta estirar los brazos sin bloquear los codos.", pose: 2 }],
+  bridge: [{ title: "1 · Posición inicial", instruction: "Boca arriba, rodillas dobladas, pies apoyados y separados al ancho de la cadera.", pose: 0 }, { title: "2 · Eleva la cadera", instruction: "Aprieta glúteos y sube la pelvis solo hasta donde la espalda se sienta cómoda.", pose: 1 }, { title: "3 · Baja despacio", instruction: "Desciende vértebra por vértebra hasta apoyar la cadera; no rebotes.", pose: 2 }],
+  "bird-dog": [{ title: "1 · Cuatro apoyos", instruction: "Manos bajo hombros, rodillas bajo caderas y espalda quieta.", pose: 0 }, { title: "2 · Extiende", instruction: "Alarga brazo y pierna contraria. Evita girar el tronco o arquear la espalda.", pose: 1 }, { title: "3 · Cambia de lado", instruction: "Regresa al centro con control y repite al otro lado.", pose: 2 }],
+  "dead-bug": [{ title: "1 · Boca arriba", instruction: "Túmbate cómodo con rodillas dobladas y abdomen relajado.", pose: 0 }, { title: "2 · Baja un talón", instruction: "Mueve un pie lento hacia el suelo, sin que la espalda se arquee.", pose: 1 }, { title: "3 · Alterna", instruction: "Vuelve y cambia de pierna. Haz el recorrido más pequeño si pierdes control.", pose: 2 }],
+  "calf-raise": [{ title: "1 · Apoyo estable", instruction: "Ponte junto a una pared. Tócala con una mano si hace falta.", pose: 0 }, { title: "2 · Sube", instruction: "Eleva los talones lentamente, manteniendo los tobillos rectos.", pose: 1 }, { title: "3 · Desciende", instruction: "Baja los talones con control hasta tocar el suelo.", pose: 2 }],
+  "wall-slide": [{ title: "1 · Forma de W", instruction: "De pie junto a la pared, brazos doblados y hombros relajados.", pose: 0 }, { title: "2 · Desliza", instruction: "Sube las manos por la pared solo hasta donde sea cómodo.", pose: 1 }, { title: "3 · Regresa", instruction: "Baja lentamente a la W. No fuerces el rango del hombro.", pose: 2 }],
+};
+
+type P = Record<string, [number, number, number]>;
+const point = (x: number, y: number, z = 0): [number, number, number] => [x, y, z];
+function poseFor(id: ExerciseId, n: number): P {
+  const squatLow = n === 1;
+  const bridgeUp = n === 1;
+  const pushIn = n === 1;
+  const birdOut = n === 1;
+  const deadOut = n === 1;
+  const heelUp = n === 1;
+  const slideUp = n === 1;
+  const standing: P = { head: point(0, 1.62), shoulder: point(0, 1.25), hip: point(0, .78), elbow: point(-.16, 1.02, .08), wrist: point(-.2, .78, .12), knee: point(.02, .42, .08), ankle: point(.03, .08, .08), foot: point(.12, .07, .12) };
+  if (id === "squat") return squatLow ? { ...standing, shoulder: point(.12, 1.13), hip: point(.1, .56), knee: point(.28, .31, .08), ankle: point(.04, .08, .08), elbow: point(-.2, .94, .1) } : standing;
+  if (id === "wall-pushup") return pushIn ? { ...standing, shoulder: point(-.07, 1.24), hip: point(-.11, .78), elbow: point(-.04, 1.02, .16), wrist: point(.1, .87, .7) } : { ...standing, wrist: point(.1, .87, .7), elbow: point(-.08, 1.05, .38) };
+  if (id === "calf-raise") return heelUp ? { ...standing, ankle: point(.03, .16, .08), foot: point(.12, .13, .12) } : standing;
+  if (id === "wall-slide") return slideUp ? { ...standing, elbow: point(-.2, 1.39, .05), wrist: point(-.2, 1.56, .1) } : { ...standing, elbow: point(-.22, 1.12, .05), wrist: point(-.21, 1.23, .08) };
+  if (id === "bridge") return bridgeUp ? { head: point(-.78, .17), shoulder: point(-.51, .2), hip: point(.12, .55), elbow: point(-.5, .14, .1), wrist: point(-.27, .11, .1), knee: point(.48, .2), ankle: point(.78, .08), foot: point(.92, .08) } : { head: point(-.78, .17), shoulder: point(-.51, .2), hip: point(.04, .18), elbow: point(-.5, .14, .1), wrist: point(-.27, .11, .1), knee: point(.48, .2), ankle: point(.78, .08), foot: point(.92, .08) };
+  if (id === "bird-dog") return birdOut ? { head: point(-.72, .83), shoulder: point(-.48, .75), hip: point(.1, .68), elbow: point(-.3, .64), wrist: point(-.08, .57, .12), knee: point(.43, .32, .08), ankle: point(.82, .72), foot: point(.99, .75) } : { head: point(-.72, .83), shoulder: point(-.48, .75), hip: point(.1, .68), elbow: point(-.34, .98, .1), wrist: point(-.32, .73, .14), knee: point(.43, .32, .08), ankle: point(.66, .34), foot: point(.78, .34) };
+  return deadOut ? { head: point(-.8, .12), shoulder: point(-.51, .18), hip: point(.12, .2), elbow: point(-.55, .3, .1), wrist: point(-.66, .44, .12), knee: point(.45, .48, .1), ankle: point(.73, .12), foot: point(.85, .1) } : { head: point(-.8, .12), shoulder: point(-.51, .18), hip: point(.12, .2), elbow: point(-.55, .3, .1), wrist: point(-.66, .44, .12), knee: point(.42, .47, .1), ankle: point(.62, .46), foot: point(.75, .45) };
+}
+
+export default function ExerciseViewer({ exercise, step, onStep }: { exercise: ExerciseId; step: number; onStep: (step: number) => void }) {
+  const host = useRef<HTMLDivElement>(null); const cameraState = useRef({ theta: 0.24, phi: 1.25, radius: 4.4 }); const [dragging, setDragging] = useState(false);
+  const steps = views[exercise] ?? views.squat; const current = steps[step] ?? steps[0];
+  useEffect(() => {
+    if (!host.current) return;
+    const el = host.current; const scene = new THREE.Scene(); scene.background = new THREE.Color("#edf1ec");
+    const camera = new THREE.PerspectiveCamera(34, el.clientWidth / el.clientHeight, .1, 100);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false }); renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); renderer.setSize(el.clientWidth, el.clientHeight); renderer.outputColorSpace = THREE.SRGBColorSpace; el.appendChild(renderer.domElement);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x728273, 2)); const light = new THREE.DirectionalLight(0xffffff, 2.2); light.position.set(3, 5, 4); scene.add(light);
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(2.3, 48), new THREE.MeshStandardMaterial({ color: 0xe2e8df, roughness: 1 })); floor.rotation.x = -Math.PI / 2; floor.position.y = .01; scene.add(floor);
+    const group = new THREE.Group(); scene.add(group);
+    const material = new THREE.MeshStandardMaterial({ color: 0x316654, roughness: .55 }); const skin = new THREE.MeshStandardMaterial({ color: 0xe8b695, roughness: .7 });
+    const boneNames: Array<[string, string]> = [["hip", "shoulder"], ["shoulder", "head"], ["shoulder", "elbow"], ["elbow", "wrist"], ["hip", "knee"], ["knee", "ankle"], ["ankle", "foot"]];
+    const bones = boneNames.map(([,]) => { const m = new THREE.Mesh(new THREE.CapsuleGeometry(.075, .25, 4, 8), material); group.add(m); return m; });
+    const joints = Array.from({ length: 8 }, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(i === 0 ? .15 : .09, 14, 12), i === 0 ? skin : material); group.add(m); return m; });
+    const updatePose = (n: number) => {
+      const p = poseFor(exercise, n); const keys = Object.keys(p);
+      boneNames.forEach(([a, b], i) => { const va = new THREE.Vector3(...(p[a] ?? point(0, .5))); const vb = new THREE.Vector3(...(p[b] ?? point(0, .5))); const delta = vb.clone().sub(va); bones[i].position.copy(va.add(vb).multiplyScalar(.5)); bones[i].quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), delta.clone().normalize()); bones[i].scale.set(1, Math.max(.1, delta.length() / .4), 1); });
+      keys.slice(0, joints.length).forEach((key, i) => joints[i].position.set(...p[key]));
+    };
+    updatePose(current.pose);
+    const render = () => { const { theta, phi, radius } = cameraState.current; camera.position.set(Math.sin(phi) * Math.sin(theta) * radius, Math.cos(phi) * radius + .35, Math.sin(phi) * Math.cos(theta) * radius); camera.lookAt(0, .8, 0); renderer.render(scene, camera); };
+    renderer.setAnimationLoop(render);
+    const resize = () => { if (!el.clientWidth) return; camera.aspect = el.clientWidth / el.clientHeight; camera.updateProjectionMatrix(); renderer.setSize(el.clientWidth, el.clientHeight); };
+    window.addEventListener("resize", resize);
+    return () => { window.removeEventListener("resize", resize); renderer.setAnimationLoop(null); renderer.dispose(); el.removeChild(renderer.domElement); scene.traverse(o => { if (o instanceof THREE.Mesh) { o.geometry.dispose(); if (Array.isArray(o.material)) o.material.forEach(m => m.dispose()); else o.material.dispose(); } }); };
+  }, [exercise, current.pose]);
+  const down = useRef<{ x: number; y: number } | null>(null);
+  return <section className="exercise-guide">
+    <div className="viewer-head"><div><span className="eyebrow">GUÍA VISUAL · PASO {step + 1} DE {steps.length}</span><h3>{current.title}</h3></div><span className="camera-hint">Arrastra para girar la cámara</span></div>
+    <div className="three-stage" ref={host} onPointerDown={e => { down.current = { x: e.clientX, y: e.clientY }; setDragging(true); (e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId); }} onPointerMove={e => { if (!down.current) return; const dx = e.clientX - down.current.x; const dy = e.clientY - down.current.y; down.current = { x: e.clientX, y: e.clientY }; cameraState.current.theta -= dx * .008; cameraState.current.phi = Math.max(.35, Math.min(2.3, cameraState.current.phi + dy * .008)); }} onPointerUp={() => { down.current = null; setDragging(false); }} onPointerCancel={() => { down.current = null; setDragging(false); }} style={{ cursor: dragging ? "grabbing" : "grab", touchAction: "none" }} aria-label="Modelo 3D; arrastra para cambiar el ángulo de cámara" />
+    <p className="step-instruction">{current.instruction}</p>
+    <div className="step-controls"><button className="button button-quiet" disabled={step === 0} onClick={() => onStep(step - 1)}>Anterior</button><div className="step-dots">{steps.map((_, i) => <button aria-label={`Ir al paso ${i + 1}`} className={i === step ? "step-dot active" : "step-dot"} key={i} onClick={() => onStep(i)} />)}</div><button className="button button-dark" disabled={step === steps.length - 1} onClick={() => onStep(step + 1)}>Siguiente</button></div>
+  </section>;
+}
