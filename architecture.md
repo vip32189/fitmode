@@ -7,7 +7,7 @@ Aplicación web React/Vite de una sola página. Se ejecuta en el navegador, en e
 
 **Movimiento visual:** editorial minimalista de bienestar, con superficies cálidas y acentos deportivos.
 
-**Principios:** instrucciones concretas antes que jerga; sesiones cortas y separadas; progreso visible sin comparación entre hermanos; controles grandes y accesibles.
+**Principios:** instrucciones concretas antes que jerga; cuatro semanas de combinaciones full body no repetidas y perfiles visiblemente distintos; frecuencia distinta según fútbol y recuperación; calentamiento y vuelta a la calma integrados; progreso visible sin comparación entre hermanos; controles grandes y accesibles.
 
 **Color:** fondo marfil claro, texto carbón, verde pino para acciones principales y acento cítrico suave para actividad. Contraste suficiente para leer a simple vista. El color no codifica dificultad por sí solo.
 
@@ -32,9 +32,10 @@ Aplicación web React/Vite de una sola página. Se ejecuta en el navegador, en e
 - El calendario de 30 días se mantiene en `Home.tsx`: cada fecha seleccionable muestra las dosis por perfil y enlaza los ejercicios con su guía existente.
 - La pestaña «Ejercicios» usa `client/src/components/ExerciseLibrary.tsx`: recopila los movimientos únicos del catálogo canónico de rutinas, busca en nombre, zona e instrucciones, presenta los pasos y solicita la guía compartida al seleccionar un movimiento.
 - `client/src/components/ExerciseViewer.tsx`: modelo corporal Three.js, interpolación de poses, resaltado muscular rojo, referencias espaciales, controles de cámara, pasos e instrucciones.
-- `client/src/components/WorkoutRunner.tsx`: secuencia, repeticiones/tiempos y descansos.
-- `client/src/lib/plan.ts`: calendario de 30 días, progresión por semana, catálogo único derivado de las rutinas y prescripciones.
-- `client/src/lib/storage.ts`: validación, persistencia, exportación/importación y generación local del resumen/prompt.
+- `client/src/components/WorkoutRunner.tsx`: secuencia de preparación, ejercicios, vuelta a la calma y cierre; dosis orientativas, repetición/tiempo real por serie y descansos.
+- `client/src/components/WorkoutPrimer.tsx`: video YouTube de calentamiento/estiramiento, enlace externo y personalización validada por perfil.
+- `client/src/lib/plan.ts`: cuatro microciclos del mes, agenda individual con dos días compartidos (Sebastián lunes/miércoles/viernes; Jerónimo lunes/viernes), 18 movimientos domésticos, combinaciones full body no repetidas y progresión prudente.
+- `client/src/lib/storage.ts`: validación, persistencia de resultados reales por serie, exportación/importación y generación local del resumen/prompt.
 - `client/src/index.css`: sistema visual responsive.
 - `public/manus-routes.json`: manifiesto requerido para la ruta raíz.
 - `public/audio/fitmode-loop.mp3`: pista generada para reproducción opcional en loop.
@@ -48,4 +49,18 @@ La vista previa usa el servidor estático ya configurado. No se activa publicaci
 
 ## Entrenamiento juvenil y animaciones (diciembre 2026)
 
-El catálogo y las tres rutinas se definen en `client/src/lib/plan.ts`. La progresión no se deduce solo del número de semana: requiere una sensación fácil/adecuada registrada en los últimos diez días; la molestia/dificultad no incrementan volumen y no hay recuperación de sesiones omitidas. El movimiento `prone-w` es únicamente control ligero sin anclajes; no se presenta como sustituto de una tracción progresiva. `ExerciseViewer` gestiona el modo de bucle con temporizador cancelable y las poses se interpolan; con `prefers-reduced-motion` el render final es inmediato.
+El catálogo y las rutinas se definen en `client/src/lib/plan.ts`. La progresión no se deduce solo del número de semana: requiere una sensación fácil/adecuada registrada en los últimos diez días; la molestia/dificultad no incrementan volumen y no hay recuperación de sesiones omitidas. El movimiento `prone-w` es únicamente control ligero sin anclajes; no se presenta como sustituto de una tracción progresiva. `ExerciseViewer` gestiona el modo de bucle con temporizador cancelable y las poses se interpolan; con `prefers-reduced-motion` el render final es inmediato.
+
+## Programación y medios de demostración (diciembre 2026)
+
+`plan.ts` contiene cuatro bloques semanales con 20 combinaciones full body no repetidas y agendas individuales: tres sesiones no consecutivas para Sebastián y dos para Jerónimo, complementarias al fútbol. En lunes/viernes las rutinas comparten como máximo dos movimientos. El catálogo amplía variantes de peso corporal, suelo y pared sin añadir remos con mesas/puertas ni otros anclajes improvisados; sin banda o barra segura, la limitación de tracción se explica con honestidad. Las cargas o series no aumentan por avanzar de semana: una pequeña progresión exige respuesta reciente fácil/adecuada.
+
+`ExerciseDemoGif.tsx` muestra únicamente GIFs cuyo movimiento coincide con el ejercicio (sentadilla con pausa, dead bug y bird-dog), alojados en la colección gratuita de Gym Motion: https://gymmotion.com/free-animations/. La página del proveedor declara una licencia gratuita para uso personal/comercial en una marca, incluyendo sitios web y apps, sin atribución requerida; no permite revender ni redistribuir los archivos como una biblioteca de recursos. FitMode integra los GIFs como demostración, cita la fuente y mantiene el modelo 3D como guía principal y fallback cuando la red o la fuente no carga. Para movimientos sin GIF se conserva exclusivamente la guía 3D propia.
+
+## Registro real de ejecución (diciembre 2026)
+
+El contador de `WorkoutRunner.tsx` distingue repeticiones de segundos, permite incrementar por encima de la sugerencia y no obliga a alcanzar una cifra para continuar. Los valores se conservan por serie dentro de cada sesión como `exerciseResults` en `storage.ts`, junto con la sugerencia de referencia; el historial, la exportación JSON y el prompt local los presentan. El esquema local 1 mantiene compatibilidad porque este campo es opcional y los registros previos siguen siendo válidos. Las cantidades no provocan progresión automática: la siguiente dosis sigue dependiendo de sensación reciente, técnica y seguridad. Los minutos activos se introducen manualmente hasta el máximo físico de 1.440 minutos diarios; 60 es una referencia de movimiento total, no un techo ni una obligación.
+
+`TeamWorkoutRunner.tsx` contiene dos instancias independientes de `WorkoutRunner` en un diseño paralelo responsive. Cada hermano conserva su ejercicio, guía, temporizador, sensación y guardado propios; guardar el panel de uno no cierra ni modifica el otro. La acción se ofrece cuando ambos tienen sesión programada y desaparece si Jerónimo marca fútbol ese día. El calendario comparte lunes/viernes, con una sesión adicional individual de Sebastián el miércoles.
+
+`WorkoutRunner` comienza en `WorkoutPrimer` con una preparación dinámica (video MadFit, de 6:37, sin equipo) y muestra la vuelta a la calma tras el último ejercicio. La opción de estiramiento por defecto es el video de Gym Virtual suministrado por el usuario (11:47). Los enlaces personales se validan como URLs de YouTube, se guardan en el `FitData` local por perfil y viajan en exportación/importación; solo se incrusta el ID validado en `youtube-nocookie.com`. Los videos se reproducen bajo demanda, pueden omitirse y no sustituyen instrucciones de seguridad. La selección sigue la distinción de NSCA entre calentamiento dinámico y estiramiento: https://www.nsca.com/education/articles/kinetic-select/introduction-to-dynamic-warm-up/.

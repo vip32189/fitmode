@@ -16,6 +16,13 @@ const musclePartsByExercise: Record<ExerciseId, readonly MusclePart[]> = {
   "knee-pushup": ["chest", "arm", "shoulder"],
   "heel-slide": ["core"],
   "prone-w": ["shoulder"],
+  "reverse-lunge": ["thigh", "glute"],
+  "wall-sit": ["thigh"],
+  "glute-bridge-march": ["glute", "core"],
+  "side-plank-knees": ["core", "shoulder"],
+  "prone-snow-angel": ["shoulder"],
+  "wall-scapular": ["shoulder", "arm"],
+  "march-in-place": ["thigh", "calf"],
 };
 
 export const musclesForExercise = (id: ExerciseId): readonly MusclePart[] => musclePartsByExercise[id];

@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Play, Search, X } from "lucide-react";
 import { exerciseCatalog, type Exercise } from "@/lib/plan";
+import ExerciseDemoGif from "./ExerciseDemoGif";
 
 type ExerciseLibraryProps = {
   onOpenGuide: (exercise: Exercise) => void;
@@ -65,6 +66,7 @@ export default function ExerciseLibrary({ onOpenGuide }: ExerciseLibraryProps) {
                 </div>
                 <span className="exercise-focus-tag">{exercise.focus}</span>
               </div>
+              <ExerciseDemoGif exercise={exercise} />
               <span className="eyebrow exercise-steps-label">INSTRUCCIONES</span>
               <ol className="exercise-catalog-steps">
                 {exercise.cues.slice(0, 3).map((cue, step) => (
@@ -76,7 +78,7 @@ export default function ExerciseLibrary({ onOpenGuide }: ExerciseLibraryProps) {
               </ol>
               <button type="button" className="button button-dark exercise-guide-button" onClick={() => onOpenGuide(exercise)}>
                 <Play size={15} fill="currentColor" />
-                Ver animación 3D paso a paso
+                Ver guía 3D paso a paso
               </button>
             </article>
           ))}
